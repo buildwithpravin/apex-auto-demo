@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apex Auto Care &amp; Service</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Top Bar -->
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark">A</span>
+        <div>
+          <strong id="shopNameHeader">Apex Auto Care &amp; Service</strong>
+          <small id="shopStatusBadge" class="status-badge">Open Now</small>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="printBtn" class="btn btn-ghost" type="button">Print Price List</button>
+        <button id="openOwnerBtn" class="btn btn-primary" type="button">Owner Sheet Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <p class="eyebrow" id="shopLocation">New Industrial Area • Open 9:00 AM – 8:00 PM</p>
+      <h1 id="shopHeadline">Transparent Repairs &amp; Live Service Pricing</h1>
+      <p class="hero-sub" id="shopTagline">
+        Updated directly from our shop sheet. Select services below to build an instant estimate and send it on WhatsApp.
+      </p>
+      <div class="hero-meta">
+        <span id="shopPhoneText">📞 +971 50 000 0000</span>
+        <span id="shopHoursText">Mon–Sat: 9:00 AM – 8:00 PM</span>
+      </div>
+    </section>
+
+    <!-- Print-only Header -->
+    <div class="print-only print-header">
+      <h1 id="printShopName">Apex Auto Care &amp; Service</h1>
+      <p id="printShopMeta"></p>
+    </div>
+
+    <!-- Services Section -->
+    <section class="section">
+      <div class="section-head">
+        <h2>Services &amp; Live Rates</h2>
+        <input id="serviceSearch" class="input search-input no-print" type="search" placeholder="Search services..." />
+      </div>
+      <div id="servicesGrid" class="services-grid"></div>
+    </section>
+
+    <!-- Before / After Gallery -->
+    <section class="section no-print">
+      <div class="section-head">
+        <h2>Before &amp; After Highlights</h2>
+      </div>
+      <div class="gallery-grid" id="galleryGrid">
+        <div class="gallery-card">
+          <div class="gallery-badge">Brake Overhaul</div>
+          <h3>Front Rotor &amp; Pad Restore</h3>
+          <p>Eliminated vibration and reduced stopping distance within a single afternoon turnaround.</p>
+        </div>
+        <div class="gallery-card">
+          <div class="gallery-badge">AC Service</div>
+          <h3>Compressor &amp; Cabin Cooling</h3>
+          <p>Restored vent temperatures from 19°C down to 6°C after leak test and gas recharge.</p>
+        </div>
+        <div class="gallery-card">
+          <div class="gallery-badge">Diagnostics</div>
+          <h3>Check Engine Reset &amp; Fix</h3>
+          <p>Replaced faulty oxygen sensor and cleared recurring fuel-trim warning codes.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Customer Reviews -->
+    <section class="section">
+      <div class="section-head">
+        <h2>Customer Reviews</h2>
+      </div>
+      <div id="reviewsGrid" class="reviews-grid"></div>
+    </section>
+  </main>
+
+  <!-- Floating Estimate Bar -->
+  <div id="estimateBar" class="estimate-bar hidden no-print">
+    <div>
+      <strong id="estimateCount">0 services selected</strong>
+      <span id="estimateTotal">₹0</span>
+    </div>
+    <button id="openEstimateModalBtn" class="btn btn-primary" type="button">View Estimate &amp; Book</button>
+  </div>
+
+  <!-- Estimate / Booking Modal -->
+  <div id="estimateModal" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Your Service Estimate</h3>
+        <button id="closeEstimateModalBtn" class="icon-btn" type="button" aria-label="Close">✕</button>
+      </div>
+      <div id="estimateItemsList" class="estimate-list"></div>
+      <div class="estimate-total-row">
+        <span>Estimated Total</span>
+        <strong id="modalEstimateTotal">₹0</strong>
+      </div>
+      <div class="form-grid">
+        <label>
+          Preferred Date
+          <input id="bookDate" class="input" type="date" />
+        </label>
+        <label>
+          Preferred Time
+          <input id="bookTime" class="input" type="time" />
+        </label>
+      </div>
+      <label class="field-block">
+        Vehicle / Model &amp; Notes
+        <input id="bookVehicle" class="input" type="text" placeholder="e.g., Toyota Corolla 2019 — front brake noise" />
+      </label>
+      <div class="modal-actions">
+        <button id="clearCartBtn" class="btn btn-ghost" type="button">Clear</button>
+        <button id="sendWhatsAppBtn" class="btn btn-whatsapp" type="button">Send Estimate on WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Owner Sheet Mode Drawer -->
+  <aside id="ownerDrawer" class="drawer hidden no-print" aria-label="Owner Sheet Mode">
+    <div class="drawer-head">
+      <div>
+        <h3>Owner Sheet Mode</h3>
+        <small>Changes save instantly in this browser</small>
+      </div>
+      <button id="closeOwnerBtn" class="icon-btn" type="button" aria-label="Close">✕</button>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="services" type="button">Services</button>
+      <button class="tab-btn" data-tab="shop" type="button">Shop Info</button>
+      <button class="tab-btn" data-tab="reviews" type="button">Reviews</button>
+      <button class="tab-btn" data-tab="csv" type="button">CSV Sync</button>
+    </div>
+
+    <div class="drawer-body">
+      <!-- Tab: Services -->
+      <div class="tab-panel active" id="tab-services">
+        <button id="addServiceBtn" class="btn btn-primary full-width" type="button">+ Add New Service</button>
+        <div id="ownerServicesList" class="owner-list"></div>
+      </div>
+
+      <!-- Tab: Shop Info -->
+      <div class="tab-panel" id="tab-shop">
+        <label class="field-block">
+          Shop Name
+          <input id="editShopName" class="input" type="text" />
+        </label>
+        <label class="field-block">
+          Location Line
+          <input id="editShopLocation" class="input" type="text" />
+        </label>
+        <label class="field-block">
+          Hours Text
+          <input id="editShopHours" class="input" type="text" />
+        </label>
+        <label class="field-block">
+          WhatsApp / Phone Number (digits with country code)
+          <input id="editShopPhone" class="input" type="text" placeholder="919876543210" />
+        </label>
+        <label class="field-block">
+          Currency Symbol
+          <input id="editCurrency" class="input" type="text" maxlength="4" placeholder="₹" />
+        </label>
+        <label class="toggle-row">
+          <input id="editHolidayToggle" type="checkbox" />
+          <span>Holiday / Closed Today Override</span>
+        </label>
+        <button id="saveShopInfoBtn" class="btn btn-primary full-width" type="button">Save Shop Info</button>
+      </div>
+
+      <!-- Tab: Reviews -->
+      <div class="tab-panel" id="tab-reviews">
+        <button id="addReviewBtn" class="btn btn-primary full-width" type="button">+ Add Review</button>
+        <div id="ownerReviewsList" class="owner-list"></div>
+      </div>
+
+      <!-- Tab: CSV -->
+      <div class="tab-panel" id="tab-csv">
+        <p class="muted-text">
+          Paste CSV rows in format: <code>name,price,duration,category,available</code>
+        </p>
+        <textarea id="csvTextarea" class="textarea" rows="8"></textarea>
+        <div class="btn-row">
+          <button id="importCsvBtn" class="btn btn-primary" type="button">Import CSV</button>
+          <button id="exportCsvBtn" class="btn btn-ghost" type="button">Download CSV</button>
+        </div>
+        <hr class="divider" />
+        <div class="btn-row">
+          <button id="copyLinkBtn" class="btn btn-ghost" type="button">Copy Share Link</button>
+          <button id="resetDemoBtn" class="btn btn-danger" type="button">Reset Demo</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>
